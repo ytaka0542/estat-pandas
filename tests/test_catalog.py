@@ -79,6 +79,37 @@ class CatalogTests(unittest.TestCase):
             "0178",
         )
 
+    def test_is_lm_quarterly_gdp_components_use_seasonally_adjusted_categories(self):
+        catalog = load_catalog()
+        expected = {
+            "JPN_PRIVATE_FINAL_CONSUMPTION_NOMINAL_SA": ("12", "民間最終消費支出"),
+            "JPN_PRIVATE_HOUSING_INVESTMENT_NOMINAL_SA": ("15", "民間住宅"),
+            "JPN_PRIVATE_BUSINESS_INVESTMENT_NOMINAL_SA": ("16", "民間企業設備"),
+            "JPN_PRIVATE_INVENTORY_CHANGE_NOMINAL_SA": ("17", "民間在庫変動"),
+            "JPN_PUBLIC_GROSS_FIXED_CAPITAL_FORMATION_NOMINAL_SA": (
+                "19",
+                "公的固定資本形成",
+            ),
+            "JPN_PUBLIC_INVENTORY_CHANGE_NOMINAL_SA": ("20", "公的在庫変動"),
+            "JPN_EXPORTS_NOMINAL_SA": ("22", "財貨・サービス_輸出"),
+            "JPN_IMPORTS_NOMINAL_SA": ("23", "財貨・サービス_輸入"),
+        }
+
+        for key, (category_code, category_label) in expected.items():
+            with self.subTest(key=key):
+                dataset = catalog[key]
+                self.assertEqual(dataset.source["stats_data_id"], "0003109785")
+                self.assertEqual(
+                    dataset.source["filters"]["cdCat01"],
+                    category_code,
+                )
+                self.assertEqual(dataset.classifications["cat01"]["label"], category_label)
+                self.assertEqual(dataset.frequency, "quarterly")
+                self.assertEqual(
+                    dataset.seasonal_adjustment,
+                    "seasonally_adjusted",
+                )
+
     def test_is_lm_fiscal_year_series_pin_sna_component_selections(self):
         catalog = load_catalog()
         expected = {
