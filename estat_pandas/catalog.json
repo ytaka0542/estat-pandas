@@ -251,6 +251,31 @@
         }
       }
     },
+    "JPN_PRIVATE_FINAL_CONSUMPTION_NOMINAL_SA": {
+      "title": "民間最終消費支出・名目・季節調整系列",
+      "source": {
+        "provider": "estat",
+        "stats_data_id": "0003109785",
+        "filters": {
+          "cdTab": "11",
+          "cdCat01": "12"
+        },
+        "lang": "jp"
+      },
+      "unit": "10億円",
+      "frequency": "quarterly",
+      "seasonal_adjustment": "seasonally_adjusted",
+      "classifications": {
+        "table": {
+          "code": "11",
+          "label": "金額"
+        },
+        "cat01": {
+          "code": "12",
+          "label": "民間最終消費支出"
+        }
+      }
+    },
     "JPN_PRIVATE_HOUSING_INVESTMENT_NOMINAL_SA": {
       "title": "民間住宅投資・名目・季節調整系列",
       "source": {
